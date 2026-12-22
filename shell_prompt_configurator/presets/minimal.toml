@@ -1,0 +1,52 @@
+# Fast and quiet: path, branch, one status glyph. Nothing else.
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+command_timeout = 500
+
+format = "$directory$git_branch$git_status$character"
+right_format = "$cmd_duration$jobs"
+
+[directory]
+style = "bold cyan"
+format = "[$path]($style)[$read_only]($read_only_style) "
+read_only = " "
+read_only_style = "yellow"
+truncation_length = 3
+truncation_symbol = "…/"
+truncate_to_repo = true
+
+[git_branch]
+symbol = " "
+style = "bold purple"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "bold red"
+format = "([$all_status$ahead_behind]($style) )"
+conflicted = "󰀨"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕${ahead_count}/${behind_count}"
+up_to_date = ""
+untracked = "?"
+stashed = ""
+modified = "󰏫"
+staged = "󰐕"
+renamed = "󰑕"
+deleted = "󰩺"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vicmd_symbol = "[❮](bold yellow)"
+
+[cmd_duration]
+min_time = 2000
+format = "[󰔛 $duration]($style)"
+style = "yellow"
+
+[jobs]
+symbol = " 󰒓"
+style = "blue"
+format = "[$symbol$number]($style)"

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shell-prompt-configurator"
+dynamic = ["version"]
+description = "Preview and build Starship prompts against real git states, rendered by the real binary."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["starship", "prompt", "shell", "zsh", "nerd-fonts"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Shells",
+]
+
+[project.scripts]
+shell-prompt-configurator = "shell_prompt_configurator.cli:main"
+lab = "shell_prompt_configurator.cli:main"
+
+[tool.setuptools]
+packages = ["shell_prompt_configurator"]
+
+[tool.setuptools.dynamic]
+version = { attr = "shell_prompt_configurator.__version__" }
+
+[tool.setuptools.package-data]
+shell_prompt_configurator = ["presets/*.toml", "recipes/*.md", "web/*", "data/*.json"]

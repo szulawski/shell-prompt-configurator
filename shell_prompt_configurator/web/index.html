@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shell prompt configurator</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <div class="brand">
+      <span class="brand-mark">❯</span>
+      <span class="brand-name">shell prompt configurator</span>
+      <span class="brand-ver" id="version"></span>
+    </div>
+    <label class="inline">
+      <span>Start from</span>
+      <select id="configRef"></select>
+    </label>
+    <div class="bar-actions">
+      <button class="btn" id="save" title="Save as a draft (⌘S)">Save draft</button>
+      <button class="btn btn-primary" id="apply" title="Write ~/.config/starship.toml, old one is backed up">Use this prompt</button>
+    </div>
+  </div>
+
+  <section class="term" aria-label="Prompt preview">
+    <div class="term-bar">
+      <label class="inline">
+        <span>Preview inside</span>
+        <select id="statePick"></select>
+      </label>
+      <div class="term-look">
+        <label class="inline">
+          <span>Font</span>
+          <select id="fontPick"></select>
+        </label>
+        <label class="inline">
+          <span>Background</span>
+          <input type="color" id="termBg" value="#1b1f27">
+        </label>
+      </div>
+    </div>
+    <div class="screen" id="screen"><span class="screen-wait">rendering…</span></div>
+  </section>
+  <div class="under-term">
+    <p class="state-note" id="stateNote"></p>
+    <p class="hover-note" id="hoverNote"></p>
+    <p class="status" id="status" role="status"></p>
+  </div>
+</header>
+
+<div id="problems"></div>
+
+<main class="bench">
+
+  <section class="panel chain">
+    <header class="panel-head">
+      <h2>Your prompt</h2>
+      <p>Top to bottom here is left to right in the terminal. Point at a segment to see it
+        in the preview, or click any part of the preview to edit it. <kbd>⌘Z</kbd> undoes anything.</p>
+    </header>
+    <ol id="chainList" class="segs"></ol>
+    <p class="chain-empty" id="chainEmpty" hidden>Your prompt is empty. Add a segment from the list on the right.</p>
+    <button class="btn btn-ghost" id="addText">+ Add text or a separator</button>
+  </section>
+
+  <section class="panel bin">
+    <header class="panel-head">
+      <h2>Add a segment</h2>
+      <p>Each segment shows one piece of information. The dot tells you if it can show
+        anything on this machine.</p>
+      <ul class="legend">
+        <li><span class="lamp" data-state="ready"></span>works here</li>
+        <li><span class="lamp" data-state="install"></span>needs a tool you do not have</li>
+        <li><span class="lamp" data-state="configure"></span>tool is there, nothing to show yet</li>
+      </ul>
+    </header>
+    <input type="search" class="search" id="binSearch" placeholder="Search: kubernetes, branch, python…" autocomplete="off">
+    <div id="bin"></div>
+  </section>
+
+</main>
+
+<details class="drawer">
+  <summary>
+    <span>The config file <code>starship.toml</code></span>
+    <em>edit by hand, palette colours, compare repo states <span id="drawerHint"></span></em>
+  </summary>
+  <div class="drawer-body">
+    <div class="drawer-side">
+      <h3>Palette colours</h3>
+      <div id="palette"></div>
+      <p class="hint" id="paletteHint"></p>
+      <h3>Preview size</h3>
+      <label class="field">
+        <span>Terminal width: <b id="widthOut">110</b> columns</span>
+        <input type="range" id="width" min="50" max="200" step="5" value="110">
+      </label>
+      <label class="check"><input type="checkbox" id="rightFmt"> Also render <code>right_format</code></label>
+      <h3>Compare with other repo states</h3>
+      <div id="compareBar"></div>
+      <div id="compare"></div>
+    </div>
+    <div class="drawer-main">
+      <textarea id="toml" spellcheck="false" aria-label="starship.toml"></textarea>
+      <p class="hint">Your edits here win. The buttons above rewrite only the lines they touch,
+        so comments stay.</p>
+    </div>
+  </div>
+</details>
+
+<dialog id="glyphs">
+  <form method="dialog" class="glyph-head">
+    <input type="search" id="glyphSearch" placeholder="Search 10995 Nerd Font glyphs" autocomplete="off">
+    <button class="btn btn-ghost" value="cancel">Close</button>
+  </form>
+  <div id="glyphSets" class="glyph-sets"></div>
+  <div id="glyphGrid" class="glyph-grid"></div>
+</dialog>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

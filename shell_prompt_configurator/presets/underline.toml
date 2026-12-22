@@ -1,0 +1,154 @@
+# Coloured, underlined sections - no background blocks, no powerline separators.
+# The safe option: survives any terminal, any font fallback, any tmux.
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+command_timeout = 800
+
+format = """
+$directory\
+$git_branch\
+$git_commit\
+$git_state\
+$git_status\
+$golang$nodejs$python$rust$java$terraform\
+$docker_context$kubernetes\
+$line_break\
+$jobs$character"""
+
+right_format = "$cmd_duration$status$time"
+
+palette = "lab"
+
+[palettes.lab]
+dir = "#5aa9e6"
+git = "#7cc47f"
+warn = "#e6b455"
+bad = "#e06c75"
+lang = "#c792ea"
+infra = "#56b6c2"
+muted = "#8b93a7"
+
+[directory]
+style = "bold underline dir"
+format = "[$path]($style)[$read_only]($read_only_style) "
+read_only = " "
+read_only_style = "bold warn"
+truncation_length = 4
+truncation_symbol = "…/"
+truncate_to_repo = true
+home_symbol = "~"
+
+[git_branch]
+symbol = " "
+style = "bold underline git"
+format = "[$symbol$branch]($style)"
+
+[git_commit]
+commit_hash_length = 7
+tag_symbol = "  "
+tag_disabled = false
+only_detached = true
+style = "muted"
+format = "[ ($hash$tag)]($style)"
+
+[git_state]
+style = "bold warn"
+format = "[ $state( $progress_current/$progress_total)]($style)"
+rebase = "REBASE"
+merge = "MERGE"
+revert = "REVERT"
+cherry_pick = "CHERRY"
+bisect = "BISECT"
+
+[git_status]
+style = "bold bad"
+format = "([ $all_status$ahead_behind]($style)) "
+conflicted = " 󰀨${count}"
+ahead = " ⇡${count}"
+behind = " ⇣${count}"
+diverged = " ⇡${ahead_count}⇣${behind_count}"
+up_to_date = ""
+untracked = " 󰘥${count}"
+stashed = " ${count}"
+modified = " 󰏫${count}"
+staged = " 󰐕${count}"
+renamed = " 󰑕${count}"
+deleted = " 󰩺${count}"
+
+[golang]
+symbol = " "
+style = "underline lang"
+format = "[$symbol($version)]($style) "
+
+[nodejs]
+symbol = " "
+style = "underline lang"
+format = "[$symbol($version)]($style) "
+
+[python]
+symbol = " "
+style = "underline lang"
+format = '[$symbol($version)( \($virtualenv\))]($style) '
+
+[rust]
+symbol = " "
+style = "underline lang"
+format = "[$symbol($version)]($style) "
+
+[java]
+symbol = " "
+style = "underline lang"
+format = "[$symbol($version)]($style) "
+
+[terraform]
+symbol = "󱁢 "
+style = "underline infra"
+format = "[$symbol$workspace]($style) "
+
+[docker_context]
+symbol = " "
+style = "underline infra"
+format = "[$symbol$context]($style) "
+only_with_files = true
+
+[kubernetes]
+disabled = false
+symbol = "󱃾 "
+style = "underline infra"
+format = '[$symbol$context( \($namespace\))]($style) '
+detect_files = ["Chart.yaml", "skaffold.yaml", "kustomization.yaml"]
+detect_folders = ["k8s", "manifests", "kustomize"]
+
+[jobs]
+symbol = "󰒓 "
+style = "bold warn"
+number_threshold = 1
+format = "[$symbol$number]($style) "
+
+[cmd_duration]
+min_time = 1500
+style = "muted"
+format = "[󰔛 $duration]($style) "
+
+[status]
+disabled = false
+style = "bold bad"
+symbol = "󰅙 "
+sigint_symbol = "󰀨 "
+signal_symbol = "󰉁 "
+not_found_symbol = "󰘥 "
+not_executable_symbol = " "
+format = "[$symbol$common_meaning$signal_name$maybe_int]($style) "
+map_symbol = true
+
+[time]
+disabled = false
+style = "muted"
+time_format = "%H:%M"
+format = "[󰅐 $time]($style)"
+
+[character]
+success_symbol = "[❯](bold git)"
+error_symbol = "[❯](bold bad)"
+vicmd_symbol = "[❮](bold warn)"

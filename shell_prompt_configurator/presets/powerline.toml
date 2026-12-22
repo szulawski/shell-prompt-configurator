@@ -1,0 +1,198 @@
+# Background-block powerline. Every module carries its own leading separator
+# coloured `fg:prev_bg`, so a section that renders nothing leaves no orphan arrow
+# and two neighbours sharing a colour get an invisible join.
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+command_timeout = 800
+
+format = """
+[](fg:c_os)\
+$os\
+$username\
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$golang$nodejs$python$rust$java\
+$terraform$docker_context$kubernetes$gcloud$azure\
+$cmd_duration\
+[](fg:prev_bg)\
+$line_break\
+$jobs$character"""
+
+right_format = "$status$time"
+
+palette = "lab"
+
+[palettes.lab]
+c_os = "#3b4048"
+c_dir = "#4c8bf5"
+c_git = "#5cb85c"
+c_lang = "#f0a35e"
+c_cloud = "#a56de2"
+c_meta = "#2b303b"
+c_text = "#f5f7fa"
+c_ink = "#101418"
+c_warn = "#e6b455"
+c_bad = "#e05c5c"
+c_muted = "#8b93a7"
+
+[os]
+disabled = false
+style = "bg:c_os fg:c_text"
+format = "[ $symbol ]($style)"
+
+[os.symbols]
+Macos = ""
+Linux = ""
+Ubuntu = ""
+Debian = ""
+Alpine = ""
+Windows = ""
+
+[username]
+show_always = false
+style_user = "bg:c_os fg:c_text"
+style_root = "bg:c_bad fg:c_text bold"
+format = "[$user ]($style)"
+
+[hostname]
+ssh_only = true
+ssh_symbol = "󰌘 "
+style = "bg:c_os fg:c_text"
+format = "[$ssh_symbol$hostname ]($style)"
+
+[directory]
+style = "fg:c_text bg:c_dir bold"
+format = "[](fg:prev_bg bg:c_dir)[ $path ]($style)[$read_only]($read_only_style)"
+read_only = " "
+read_only_style = "fg:c_warn bg:c_dir"
+truncation_length = 3
+truncation_symbol = "…/"
+truncate_to_repo = true
+home_symbol = "󰋜"
+
+[git_branch]
+symbol = ""
+style = "fg:c_ink bg:c_git bold"
+format = "[](fg:prev_bg bg:c_git)[ $symbol $branch]($style)"
+truncation_length = 24
+truncation_symbol = "…"
+
+[git_state]
+style = "fg:c_ink bg:c_warn bold"
+format = "[](fg:prev_bg bg:c_warn)[ $state( $progress_current/$progress_total) ]($style)"
+rebase = "REBASE"
+merge = "MERGE"
+revert = "REVERT"
+cherry_pick = "CHERRY"
+bisect = "BISECT"
+
+[git_status]
+style = "fg:c_ink bg:c_git"
+format = "[](fg:prev_bg bg:c_git)[$all_status$ahead_behind ]($style)"
+conflicted = " 󰀨${count}"
+ahead = " ⇡${count}"
+behind = " ⇣${count}"
+diverged = " ⇡${ahead_count}⇣${behind_count}"
+up_to_date = ""
+untracked = " 󰘥${count}"
+stashed = " ${count}"
+modified = " 󰏫${count}"
+staged = " 󰐕${count}"
+renamed = " 󰑕${count}"
+deleted = " 󰩺${count}"
+
+[golang]
+symbol = ""
+style = "fg:c_ink bg:c_lang"
+format = "[](fg:prev_bg bg:c_lang)[ $symbol $version ]($style)"
+
+[nodejs]
+symbol = ""
+style = "fg:c_ink bg:c_lang"
+format = "[](fg:prev_bg bg:c_lang)[ $symbol $version ]($style)"
+
+[python]
+symbol = ""
+style = "fg:c_ink bg:c_lang"
+format = '[](fg:prev_bg bg:c_lang)[ $symbol $version( \($virtualenv\)) ]($style)'
+
+[rust]
+symbol = ""
+style = "fg:c_ink bg:c_lang"
+format = "[](fg:prev_bg bg:c_lang)[ $symbol $version ]($style)"
+
+[java]
+symbol = ""
+style = "fg:c_ink bg:c_lang"
+format = "[](fg:prev_bg bg:c_lang)[ $symbol $version ]($style)"
+
+[terraform]
+symbol = "󱁢"
+style = "fg:c_text bg:c_cloud"
+format = "[](fg:prev_bg bg:c_cloud)[ $symbol $workspace ]($style)"
+
+[docker_context]
+symbol = ""
+style = "fg:c_text bg:c_cloud"
+format = "[](fg:prev_bg bg:c_cloud)[ $symbol $context ]($style)"
+only_with_files = true
+
+[kubernetes]
+disabled = false
+symbol = "󱃾"
+style = "fg:c_text bg:c_cloud"
+format = '[](fg:prev_bg bg:c_cloud)[ $symbol $context( \($namespace\)) ]($style)'
+detect_files = ["Chart.yaml", "skaffold.yaml", "kustomization.yaml"]
+detect_folders = ["k8s", "manifests", "kustomize"]
+
+[gcloud]
+symbol = "󱇶"
+style = "fg:c_text bg:c_cloud"
+format = '[](fg:prev_bg bg:c_cloud)[ $symbol $project ]($style)'
+detect_env_vars = ["CLOUDSDK_CORE_PROJECT", "GOOGLE_CLOUD_PROJECT"]
+
+[azure]
+disabled = false
+symbol = "󰠅"
+style = "fg:c_text bg:c_cloud"
+format = "[](fg:prev_bg bg:c_cloud)[ $symbol $subscription ]($style)"
+
+# Enterprise subscription names are unreadable in a prompt. Alias the ones you use.
+[azure.subscription_aliases]
+"Contoso-Production-Subscription-01" = "prod-01"
+
+[cmd_duration]
+min_time = 1500
+style = "fg:c_muted bg:c_meta"
+format = "[](fg:prev_bg bg:c_meta)[ 󰔛 $duration ]($style)"
+
+[jobs]
+symbol = "󰒓 "
+style = "bold c_warn"
+number_threshold = 1
+format = "[$symbol$number]($style) "
+
+[status]
+disabled = false
+style = "bold c_bad"
+symbol = "󰅙 "
+sigint_symbol = "󰀨 "
+signal_symbol = "󰉁 "
+not_found_symbol = "󰘥 "
+not_executable_symbol = " "
+map_symbol = true
+format = "[$symbol$common_meaning$signal_name$maybe_int]($style) "
+
+[time]
+disabled = false
+style = "c_muted"
+time_format = "%H:%M"
+format = "[󰅐 $time]($style)"
+
+[character]
+success_symbol = "[❯](bold c_git)"
+error_symbol = "[❯](bold c_bad)"
+vicmd_symbol = "[❮](bold c_warn)"

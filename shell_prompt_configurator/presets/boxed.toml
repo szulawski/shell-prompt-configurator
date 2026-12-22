@@ -1,0 +1,154 @@
+# Two-line box: context on the left, tooling and clock pushed to the right by $fill.
+# Background blocks only around git, everything else is plain colour.
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+command_timeout = 800
+
+format = """
+[╭─](c_line)\
+$os$username$hostname\
+$directory\
+$git_branch$git_state$git_status\
+$fill\
+$golang$nodejs$python$rust$terraform$docker_context$kubernetes\
+$cmd_duration$time\
+$line_break\
+[╰─](c_line)\
+$jobs$character"""
+
+palette = "lab"
+
+[palettes.lab]
+c_line = "#5c6370"
+c_dir = "#61afef"
+c_git = "#98c379"
+c_gitbg = "#2f4b2f"
+c_warn = "#e5c07b"
+c_bad = "#e06c75"
+c_lang = "#c678dd"
+c_infra = "#56b6c2"
+c_muted = "#7f848e"
+c_text = "#e6e6e6"
+
+[fill]
+symbol = "─"
+style = "c_line"
+
+[os]
+disabled = false
+style = "c_muted"
+format = "[─ $symbol ]($style)"
+
+[os.symbols]
+Macos = ""
+Linux = ""
+
+[username]
+show_always = false
+style_user = "c_muted"
+style_root = "bold c_bad"
+format = "[$user@]($style)"
+
+[hostname]
+ssh_only = true
+ssh_symbol = "󰌘 "
+style = "c_muted"
+format = "[$ssh_symbol$hostname ]($style)"
+
+[directory]
+style = "bold c_dir"
+format = "[$path]($style)[$read_only]($read_only_style)[─](c_line) "
+read_only = " "
+read_only_style = "bold c_warn"
+truncation_length = 4
+truncation_symbol = "…/"
+truncate_to_repo = false
+home_symbol = "~"
+
+[git_branch]
+symbol = " "
+style = "fg:c_git bg:c_gitbg bold"
+format = "[ $symbol$branch]($style)"
+truncation_length = 28
+truncation_symbol = "…"
+
+[git_state]
+style = "fg:c_warn bg:c_gitbg bold"
+format = "[ $state( $progress_current/$progress_total)]($style)"
+
+[git_status]
+style = "fg:c_text bg:c_gitbg"
+format = "[$all_status$ahead_behind ]($style)"
+conflicted = " 󰀨${count}"
+ahead = " ⇡${count}"
+behind = " ⇣${count}"
+diverged = " ⇡${ahead_count}⇣${behind_count}"
+up_to_date = ""
+untracked = " 󰘥${count}"
+stashed = " ${count}"
+modified = " 󰏫${count}"
+staged = " 󰐕${count}"
+renamed = " 󰑕${count}"
+deleted = " 󰩺${count}"
+
+[golang]
+symbol = " "
+style = "c_lang"
+format = " [$symbol$version]($style)"
+
+[nodejs]
+symbol = " "
+style = "c_lang"
+format = " [$symbol$version]($style)"
+
+[python]
+symbol = " "
+style = "c_lang"
+format = ' [$symbol$version( \($virtualenv\))]($style)'
+
+[rust]
+symbol = " "
+style = "c_lang"
+format = " [$symbol$version]($style)"
+
+[terraform]
+symbol = "󱁢 "
+style = "c_infra"
+format = " [$symbol$workspace]($style)"
+
+[docker_context]
+symbol = " "
+style = "c_infra"
+format = " [$symbol$context]($style)"
+only_with_files = true
+
+[kubernetes]
+disabled = false
+symbol = "󱃾 "
+style = "c_infra"
+format = ' [$symbol$context( \($namespace\))]($style)'
+detect_files = ["Chart.yaml", "skaffold.yaml", "kustomization.yaml"]
+detect_folders = ["k8s", "manifests", "kustomize"]
+
+[cmd_duration]
+min_time = 1500
+style = "c_warn"
+format = " [󰔛 $duration]($style)"
+
+[time]
+disabled = false
+style = "c_muted"
+time_format = "%H:%M:%S"
+format = " [─ $time]($style)"
+
+[jobs]
+symbol = "󰒓 "
+style = "bold c_warn"
+number_threshold = 1
+format = "[$symbol$number]($style) "
+
+[character]
+success_symbol = "[─❯](bold c_git)"
+error_symbol = "[─❯](bold c_bad)"
+vicmd_symbol = "[─❮](bold c_warn)"
